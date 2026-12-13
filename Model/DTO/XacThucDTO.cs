@@ -55,4 +55,20 @@ namespace Model
         public DateTime RefreshTokenHetHan { get; set; }
         public ThongTinTaiKhoan TaiKhoan { get; set; } = new();
     }
+    public class QuenMatKhauRequest
+    {
+        [Required(ErrorMessage = "Vui lòng nhập email")]
+        [EmailAddress(ErrorMessage = "Email không đúng định dạng")]
+        public string Email { get; set; } = "";
+    }
+
+    public class DatLaiMatKhauRequest
+    {
+        [Required(ErrorMessage = "Thiếu mã đặt lại mật khẩu")]
+        public string Token { get; set; } = "";
+
+        [Required(ErrorMessage = "Vui lòng nhập mật khẩu mới")]
+        [MinLength(8, ErrorMessage = "Mật khẩu tối thiểu 8 ký tự")]
+        public string MatKhauMoi { get; set; } = "";
+    }
 }

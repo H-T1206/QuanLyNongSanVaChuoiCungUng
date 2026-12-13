@@ -10,5 +10,6 @@ namespace DAL
         Task<bool> CoTaiKhoanVaiTroAsync(byte vaiTroId);
         Task<int> ThemAsync(TaiKhoan taiKhoan);
         Task CapNhatLanDangNhapAsync(int id, DateTime thoiGian);
+        Task CapNhatMatKhauAsync(int id, string matKhauBam);
     }
 }

@@ -57,5 +57,14 @@ namespace DAL
             await conn.ExecuteAsync("UPDATE TaiKhoan SET LanDangNhapCuoi = @ThoiGian WHERE Id = @Id",
                 new { Id = id, ThoiGian = thoiGian });
         }
+        public async Task CapNhatMatKhauAsync(int id, string matKhauBam)
+        {
+            using var conn = db.CreateConnection();
+            const string sql = @"
+                UPDATE TaiKhoan
+                SET MatKhauBam = @MatKhauBam, NgayCapNhat = SYSUTCDATETIME(), NguoiCapNhat = @Id
+                WHERE Id = @Id AND DaXoa = 0";
+            await conn.ExecuteAsync(sql, new { Id = id, MatKhauBam = matKhauBam });
+        }
     }
 }
