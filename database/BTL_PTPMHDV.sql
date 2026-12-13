@@ -1,9 +1,4 @@
 ﻿/* =====================================================================
-   AgriSupplyChain - Hệ thống quản lý nông sản và chuỗi cung ứng
-   Script tạo CSDL: 18 bảng (8 bảng chính theo đề + 10 bảng bổ sung)
-   Tên bảng, tên cột bằng tiếng Việt không dấu; tên gốc trong đề ghi
-   trong ngoặc ở chú thích mỗi bảng.
-   SQL Server 2019 trở lên. Mở file trong SSMS và chạy toàn bộ (F5).
 
    Thứ tự:
      Phần 1. Tạo CSDL
@@ -449,3 +444,6 @@ INSERT INTO VaiTro (Id, Ma, Ten) VALUES
     (3, 'DAI_LY',   N'Đại lý'),
     (4, 'SIEU_THI', N'Siêu thị');
 GO
+
+
+

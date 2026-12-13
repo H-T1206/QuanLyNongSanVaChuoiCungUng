@@ -9,11 +9,11 @@ using Moq;
 
 namespace Tests.Integration
 {
-    public class VaiTroApiTests : IClassFixture<WebApplicationFactory<Program>>
+    public class VaiTroApiTests : IClassFixture<ApiFactory>
     {
         private readonly WebApplicationFactory<Program> _factory;
 
-        public VaiTroApiTests(WebApplicationFactory<Program> factory)
+        public VaiTroApiTests(ApiFactory factory)
         {
             // Thay repository thật bằng bản giả, để test chạy được cả trên GitHub (không có SQL Server)
             var repo = new Mock<IVaiTroRepository>();

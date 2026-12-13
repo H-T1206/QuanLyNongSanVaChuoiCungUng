@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
+﻿using BLL;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Middleware
@@ -7,16 +8,23 @@ namespace API.Middleware
     {
         public async ValueTask<bool> TryHandleAsync(HttpContext ctx, Exception ex, CancellationToken ct)
         {
-            logger.LogError(ex, "Lỗi chưa xử lý tại {Path}", ctx.Request.Path);
+            var problem = new ProblemDetails { Instance = ctx.Request.Path };
 
-            var problem = new ProblemDetails
+            if (ex is NghiepVuException nv)
             {
-                Status = StatusCodes.Status500InternalServerError,
-                Title = "Đã xảy ra lỗi hệ thống",
-                Instance = ctx.Request.Path
-            };
-            problem.Extensions["traceId"] = ctx.TraceIdentifier;
+                logger.LogWarning("Lỗi nghiệp vụ {MaTrangThai} tại {Path}: {ThongBao}",
+                    nv.MaTrangThai, ctx.Request.Path, nv.Message);
+                problem.Status = nv.MaTrangThai;
+                problem.Title = nv.Message;
+            }
+            else
+            {
+                logger.LogError(ex, "Lỗi chưa xử lý tại {Path}", ctx.Request.Path);
+                problem.Status = StatusCodes.Status500InternalServerError;
+                problem.Title = "Đã xảy ra lỗi hệ thống";
+            }
 
+            problem.Extensions["traceId"] = ctx.TraceIdentifier;
             ctx.Response.StatusCode = problem.Status.Value;
             await ctx.Response.WriteAsJsonAsync(problem, ct);
             return true;
