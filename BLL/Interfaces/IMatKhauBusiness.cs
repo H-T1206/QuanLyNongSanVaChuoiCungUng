@@ -11,5 +11,6 @@ namespace BLL.Interfaces
     {
         Task QuenMatKhauAsync(QuenMatKhauRequest yeuCau);
         Task DatLaiMatKhauAsync(DatLaiMatKhauRequest yeuCau);
+        Task GuiMaDatMatKhauAsync(TaiKhoan taiKhoan, bool laTaiKhoanMoi);  
     }
 }

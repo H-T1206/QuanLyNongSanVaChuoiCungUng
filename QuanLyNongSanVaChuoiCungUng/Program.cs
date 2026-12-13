@@ -1,4 +1,5 @@
 ﻿using API.Middleware;
+using API.Services;
 using BLL;
 using BLL.Interfaces;
 using DAL;
@@ -79,15 +80,23 @@ builder.Services.AddRateLimiter(o =>
 });
 
 // ---------- Đăng ký DAL, BLL ----------
+builder.Services.AddHttpContextAccessor();                                             // 3.3
+builder.Services.AddScoped<INguoiDungHienTai, NguoiDungHienTai>();                     // 3.3
+
 builder.Services.AddScoped<IVaiTroRepository, VaiTroRepository>();
 builder.Services.AddScoped<ITaiKhoanRepository, TaiKhoanRepository>();
 builder.Services.AddScoped<ITokenLamMoiRepository, TokenLamMoiRepository>();
-builder.Services.AddScoped<IMaDatLaiMatKhauRepository, MaDatLaiMatKhauRepository>();   // 3.2
+builder.Services.AddScoped<IMaDatLaiMatKhauRepository, MaDatLaiMatKhauRepository>();
+builder.Services.AddScoped<INhatKyRepository, NhatKyRepository>();                     // 3.3
+
 builder.Services.AddScoped<IVaiTroBusiness, VaiTroBusiness>();
 builder.Services.AddScoped<IXacThucBusiness, XacThucBusiness>();
-builder.Services.AddScoped<IMatKhauBusiness, MatKhauBusiness>();                       // 3.2
+builder.Services.AddScoped<IMatKhauBusiness, MatKhauBusiness>();
+builder.Services.AddScoped<INhatKyBusiness, NhatKyBusiness>();                         // 3.3
+builder.Services.AddScoped<ITaiKhoanBusiness, TaiKhoanBusiness>();                     // 3.3
+
 builder.Services.AddSingleton<ITokenService, TokenService>();
-builder.Services.AddSingleton<IEmailService, SmtpEmailService>();                      // 3.2
+builder.Services.AddSingleton<IEmailService, SmtpEmailService>();
 
 // ---------- Xử lý lỗi chung ----------
 builder.Services.AddProblemDetails();

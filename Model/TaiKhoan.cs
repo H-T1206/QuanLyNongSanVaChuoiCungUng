@@ -12,5 +12,6 @@
         public bool BiKhoa { get; set; }
         public DateTime? LanDangNhapCuoi { get; set; }
         public DateTime NgayTao { get; set; }
+        public int? NguoiTao { get; set; }
     }
 }

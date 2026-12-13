@@ -11,5 +11,8 @@ namespace DAL
         Task<int> ThemAsync(TaiKhoan taiKhoan);
         Task CapNhatLanDangNhapAsync(int id, DateTime thoiGian);
         Task CapNhatMatKhauAsync(int id, string matKhauBam);
+        Task<(IEnumerable<TaiKhoan> DanhSach, int TongSoBanGhi)> TimKiemAsync(TimKiemTaiKhoanRequest dieuKien);
+        Task CapNhatKhoaAsync(int id, bool biKhoa, int nguoiCapNhat);
+        Task CapNhatVaiTroAsync(int id, byte vaiTroId, int nguoiCapNhat);
     }
 }
