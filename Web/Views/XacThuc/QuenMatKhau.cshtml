@@ -1,0 +1,45 @@
+﻿@model QuenMatKhauViewModel
+@{
+    ViewData["Title"] = "Quên mật khẩu";
+    var daGui = ViewData["DaGui"] as bool? == true;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm mt-4">
+            <div class="card-body p-4">
+                <h3 class="mb-3 text-center">Quên mật khẩu</h3>
+
+                @if (daGui)
+                {
+                    <div class="alert alert-success">
+                        Nếu email <strong>@Model.Email</strong> đã đăng ký, hệ thống đã gửi hướng dẫn đặt lại mật khẩu.
+                        Hãy kiểm tra hộp thư. Liên kết có hiệu lực trong 30 phút.
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted small">Nhập email đã đăng ký, hệ thống sẽ gửi liên kết đặt lại mật khẩu.</p>
+
+                    <form asp-action="QuenMatKhau" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" autofocus />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Gửi liên kết</button>
+                    </form>
+                }
+
+                <p class="text-center mt-3 small"><a asp-action="DangNhap">Quay lại đăng nhập</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

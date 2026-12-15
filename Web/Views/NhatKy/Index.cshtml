@@ -1,0 +1,90 @@
+﻿@model DanhSachNhatKyViewModel
+@{
+    ViewData["Title"] = "Nhật ký hệ thống";
+    var dk = Model.DieuKien;
+    var kq = Model.KetQua;
+}
+
+<h3 class="mb-3">Nhật ký hệ thống</h3>
+
+@if (ViewData["Loi"] is string loi)
+{
+    <div class="alert alert-danger">@loi</div>
+}
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <select name="TenBang" class="form-select">
+            <option value="">-- Tất cả đối tượng --</option>
+            @foreach (var (ma, ten) in NhatKyHienThi.TenBang)
+            {
+                <option value="@ma" selected="@(dk.TenBang == ma)">@ten</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input name="IdBanGhi" value="@dk.IdBanGhi" class="form-control" placeholder="Mã bản ghi (vd: 3)" />
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-success">Lọc</button>
+    </div>
+    @if (!string.IsNullOrEmpty(dk.TenBang) || !string.IsNullOrEmpty(dk.IdBanGhi))
+    {
+        <div class="col-md-2 d-grid">
+            <a asp-action="Index" class="btn btn-outline-secondary">Bỏ lọc</a>
+        </div>
+    }
+</form>
+
+<p class="text-muted small mb-2">Có @kq.TongSoBanGhi dòng nhật ký</p>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Thời gian</th><th>Người thao tác</th><th>Hành động</th>
+                <th>Đối tượng</th><th>Thay đổi</th><th>IP</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (kq.DuLieu.Count == 0)
+            {
+                <tr><td colspan="6" class="text-center text-muted py-4">Chưa có nhật ký</td></tr>
+            }
+            @foreach (var nk in kq.DuLieu)
+            {
+                var cu = NhatKyHienThi.DocGiaTri(nk.GiaTriCu);
+                var moi = NhatKyHienThi.DocGiaTri(nk.GiaTriMoi);
+                <tr>
+                    <td class="small text-nowrap">@nk.NgayTao.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</td>
+                    <td class="small">@(nk.EmailNguoiThaoTac ?? "Hệ thống")</td>
+                    <td><span class="badge @NhatKyHienThi.MauHanhDong(nk.HanhDong)">@NhatKyHienThi.LayTenHanhDong(nk.HanhDong)</span></td>
+                    <td class="small text-nowrap">@NhatKyHienThi.LayTenBang(nk.TenBang) #@nk.IdBanGhi</td>
+                    <td class="small">
+                        @if (!string.IsNullOrEmpty(cu))
+                        {
+                            <span class="text-muted">@cu</span> <span class="mx-1">→</span>
+                        }
+                        <span>@moi</span>
+                    </td>
+                    <td class="small text-muted">@nk.DiaChiIP</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (kq.TongSoTrang > 1)
+{
+    <nav>
+        <ul class="pagination justify-content-center">
+            @for (var i = 1; i <= kq.TongSoTrang; i++)
+            {
+                <li class="page-item @(i == kq.Trang ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-trang="@i"
+                       asp-route-tenBang="@dk.TenBang" asp-route-idBanGhi="@dk.IdBanGhi">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

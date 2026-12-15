@@ -1,0 +1,161 @@
+﻿@using System.Security.Claims
+@model DanhSachTaiKhoanViewModel
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+    var dk = Model.DieuKien;
+    var kq = Model.KetQua;
+    var idCuaToi = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    var quayLai = Context.Request.Path + Context.Request.QueryString;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Quản lý tài khoản</h3>
+    <a asp-action="Tao" class="btn btn-success">+ Tạo tài khoản</a>
+</div>
+
+@if (ViewData["Loi"] is string loi)
+{
+    <div class="alert alert-danger">@loi</div>
+}
+
+@* ---------- Tìm kiếm (form GET: điều kiện nằm trên URL) ---------- *@
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input name="TuKhoa" value="@dk.TuKhoa" class="form-control" placeholder="Tìm theo email hoặc họ tên" />
+    </div>
+    <div class="col-md-3">
+        <select name="VaiTro" class="form-select">
+            <option value="">-- Tất cả vai trò --</option>
+            @foreach (var (ma, ten) in VaiTroHienThi.Ten)
+            {
+                <option value="@ma" selected="@(dk.VaiTro == ma)">@ten</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="BiKhoa" class="form-select">
+            <option value="">-- Trạng thái --</option>
+            <option value="false" selected="@(dk.BiKhoa == false)">Hoạt động</option>
+            <option value="true" selected="@(dk.BiKhoa == true)">Bị khoá</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-success">Tìm</button>
+    </div>
+</form>
+
+<p class="text-muted small mb-2">Tìm thấy @kq.TongSoBanGhi tài khoản</p>
+
+@* ---------- Bảng danh sách ---------- *@
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Email</th>
+                <th>Họ tên</th>
+                <th>SĐT</th>
+                <th>Vai trò</th>
+                <th>Trạng thái</th>
+                <th>Đăng nhập cuối</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (kq.DuLieu.Count == 0)
+            {
+                <tr><td colspan="8" class="text-center text-muted py-4">Không có tài khoản nào</td></tr>
+            }
+            @foreach (var tk in kq.DuLieu)
+            {
+                var laToi = tk.Id.ToString() == idCuaToi;
+                <tr>
+                    <td>
+                        <a asp-controller="NhatKy" asp-action="Index"
+                           asp-route-tenBang="TaiKhoan" asp-route-idBanGhi="@tk.Id"
+                           title="Xem lịch sử thao tác trên tài khoản này">@tk.Id</a>
+                    </td>
+                    <td>@tk.Email</td>
+                    <td>@tk.HoTen</td>
+                    <td>@tk.SoDienThoai</td>
+                    <td><span class="badge bg-secondary">@VaiTroHienThi.LayTen(tk.VaiTro)</span></td>
+                    <td>
+                        @if (tk.BiKhoa)
+                        {
+                            <span class="badge bg-danger">Bị khoá</span>
+                        }
+                        else if (!tk.DaDatMatKhau)
+                        {
+
+                            <span class="badge bg-warning text-dark">Chưa kích hoạt</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-success">Hoạt động</span>
+                        }
+                    </td>
+                    <td class="small">@(tk.LanDangNhapCuoi?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "Chưa đăng nhập")</td>
+                    <td>
+                        @if (laToi)
+                        {
+                            <span class="text-muted small">(tài khoản của bạn)</span>
+                        }
+                        else
+                        {
+                            <div class="d-flex gap-2">
+                                <form asp-action="DoiVaiTro" asp-route-id="@tk.Id" method="post" class="d-flex gap-1">
+                                    <input type="hidden" name="quayLai" value="@quayLai" />
+                                    <select name="vaiTro" class="form-select form-select-sm">
+                                        @foreach (var (ma, ten) in VaiTroHienThi.Ten)
+                                        {
+                                            <option value="@ma" selected="@(tk.VaiTro == ma)">@ten</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary"
+                                            onclick="return confirm('Đổi vai trò của @tk.Email? Người này sẽ phải đăng nhập lại.')">
+                                        Đổi
+                                    </button>
+                                </form>
+
+                                @if (tk.BiKhoa)
+                                {
+                                    <form asp-action="MoKhoa" asp-route-id="@tk.Id" method="post">
+                                        <input type="hidden" name="quayLai" value="@quayLai" />
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Mở khoá</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="Khoa" asp-route-id="@tk.Id" method="post">
+                                        <input type="hidden" name="quayLai" value="@quayLai" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Khoá tài khoản @tk.Email? Người này sẽ bị đăng xuất.')">
+                                            Khoá
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@* ---------- Phân trang (giữ nguyên bộ lọc) ---------- *@
+@if (kq.TongSoTrang > 1)
+{
+    <nav>
+        <ul class="pagination justify-content-center">
+            @for (var i = 1; i <= kq.TongSoTrang; i++)
+            {
+                <li class="page-item @(i == kq.Trang ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-trang="@i"
+                       asp-route-tuKhoa="@dk.TuKhoa" asp-route-vaiTro="@dk.VaiTro" asp-route-biKhoa="@dk.BiKhoa">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

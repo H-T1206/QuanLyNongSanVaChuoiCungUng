@@ -1,0 +1,51 @@
+﻿@model DatLaiMatKhauViewModel
+@{
+    ViewData["Title"] = "Đặt mật khẩu";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm mt-4">
+            <div class="card-body p-4">
+                <h3 class="mb-3 text-center">Đặt mật khẩu</h3>
+
+                @if (string.IsNullOrEmpty(Model.Token))
+                {
+                    <div class="alert alert-warning">
+                        Liên kết không hợp lệ. Hãy mở đúng liên kết trong email, hoặc
+                        <a asp-action="QuenMatKhau">yêu cầu liên kết mới</a>.
+                    </div>
+                }
+                else
+                {
+                    <form asp-action="DatLaiMatKhau" method="post">
+                        <input type="hidden" asp-for="Token" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="MatKhauMoi" class="form-label"></label>
+                            <input asp-for="MatKhauMoi" class="form-control" autofocus />
+                            <span asp-validation-for="MatKhauMoi" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="XacNhanMatKhau" class="form-label"></label>
+                            <input asp-for="XacNhanMatKhau" class="form-control" />
+                            <span asp-validation-for="XacNhanMatKhau" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Lưu mật khẩu</button>
+                    </form>
+
+                    <p class="text-center mt-3 small">
+                        Liên kết đã hết hạn? <a asp-action="QuenMatKhau">Gửi lại liên kết</a>
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
