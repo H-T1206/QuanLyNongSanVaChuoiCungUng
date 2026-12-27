@@ -1,0 +1,43 @@
+<div class="card mx-auto" style="max-width: 480px">
+    <div class="card-body">
+        <h4 class="mb-1">Đăng ký tài khoản</h4>
+        <p class="text-muted small">Tài khoản tự đăng ký có vai trò Nông dân. Đại lý và Siêu thị do quản trị viên cấp.</p>
+        <div class="alert alert-danger py-2" ng-if="loi">{{ loi }}</div>
+
+        <form name="f" ng-submit="f.$valid && form.xacNhan === form.matKhau && gui()" novalidate>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" ng-model="form.email" required autofocus />
+                <small class="text-danger" ng-if="f.$submitted && f.email.$error.required">Vui lòng nhập email</small>
+                <small class="text-danger" ng-if="f.$submitted && f.email.$error.email">Email không hợp lệ</small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Họ tên</label>
+                <input type="text" name="hoTen" class="form-control" ng-model="form.hoTen" required ng-maxlength="150" />
+                <small class="text-danger" ng-if="f.$submitted && f.hoTen.$error.required">Vui lòng nhập họ tên</small>
+                <small class="text-danger" ng-if="f.$submitted && f.hoTen.$error.maxlength">Họ tên tối đa 150 ký tự</small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Số điện thoại</label>
+                <input type="text" name="soDienThoai" class="form-control" ng-model="form.soDienThoai" ng-pattern="/^0\d{9}$/" />
+                <small class="text-danger" ng-if="f.$submitted && f.soDienThoai.$error.pattern">Số điện thoại gồm 10 số, bắt đầu bằng 0</small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Mật khẩu</label>
+                <input type="password" name="matKhau" class="form-control" ng-model="form.matKhau" required ng-minlength="8" autocomplete="new-password" nut-xem-mat-khau />
+                <small class="text-danger" ng-if="f.$submitted && f.matKhau.$error.required">Vui lòng nhập mật khẩu</small>
+                <small class="text-danger" ng-if="f.$submitted && f.matKhau.$error.minlength">Mật khẩu tối thiểu 8 ký tự</small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nhập lại mật khẩu</label>
+                <input type="password" name="xacNhan" class="form-control" ng-model="form.xacNhan" autocomplete="new-password" nut-xem-mat-khau />
+                <small class="text-danger" ng-if="f.$submitted && f.matKhau.$valid && form.xacNhan !== form.matKhau">Mật khẩu nhập lại không khớp</small>
+            </div>
+            <button type="submit" class="btn btn-success w-100" ng-disabled="dangGui">
+                {{ dangGui ? "Đang gửi..." : "Đăng ký" }}
+            </button>
+        </form>
+
+        <p class="text-center mt-3 mb-0 small">Đã có tài khoản? <a href="#!/dang-nhap">Đăng nhập</a></p>
+    </div>
+</div>

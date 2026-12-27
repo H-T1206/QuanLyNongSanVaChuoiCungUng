@@ -14,6 +14,9 @@ app.config(function ($routeProvider, $httpProvider) {
     // congKhai: không cần đăng nhập; vaiTro: chỉ các vai trò này được vào
     $routeProvider
         .when("/dang-nhap", { templateUrl: "views/dang-nhap.html", controller: "DangNhapController", congKhai: true })
+        .when("/dang-ky", { templateUrl: "views/dang-ky.html", controller: "DangKyController", congKhai: true })
+        .when("/quen-mat-khau", { templateUrl: "views/quen-mat-khau.html", controller: "QuenMatKhauController", congKhai: true })
+        .when("/dat-lai-mat-khau", { templateUrl: "views/dat-lai-mat-khau.html", controller: "DatLaiMatKhauController", congKhai: true })
         .when("/trang-chu", { templateUrl: "views/trang-chu.html", controller: "TrangChuController" })
         .when("/khong-co-quyen", { templateUrl: "views/khong-co-quyen.html", congKhai: true })
         .otherwise({ redirectTo: "/trang-chu" });

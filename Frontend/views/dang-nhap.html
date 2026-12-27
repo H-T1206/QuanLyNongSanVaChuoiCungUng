@@ -1,0 +1,29 @@
+<div class="card mx-auto" style="max-width: 420px">
+    <div class="card-body">
+        <h4 class="mb-3">Đăng nhập</h4>
+        <div class="alert alert-success py-2" ng-if="thongBao">{{ thongBao }}</div>
+        <div class="alert alert-danger py-2" ng-if="loi">{{ loi }}</div>
+
+        <form name="f" ng-submit="f.$valid && gui()" novalidate>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" ng-model="form.email" required autofocus />
+                <small class="text-danger" ng-if="f.$submitted && f.email.$error.required">Vui lòng nhập email</small>
+                <small class="text-danger" ng-if="f.$submitted && f.email.$error.email">Email không hợp lệ</small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Mật khẩu</label>
+                <input type="password" name="matKhau" class="form-control" ng-model="form.matKhau" required nut-xem-mat-khau />
+                <small class="text-danger" ng-if="f.$submitted && f.matKhau.$error.required">Vui lòng nhập mật khẩu</small>
+            </div>
+            <button type="submit" class="btn btn-success w-100" ng-disabled="dangGui">
+                {{ dangGui ? "Đang đăng nhập..." : "Đăng nhập" }}
+            </button>
+        </form>
+
+        <div class="d-flex justify-content-between mt-3 small">
+            <a href="#!/quen-mat-khau">Quên mật khẩu?</a>
+            <a href="#!/dang-ky">Đăng ký tài khoản</a>
+        </div>
+    </div>
+</div>

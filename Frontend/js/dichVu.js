@@ -89,6 +89,22 @@ app.factory("DocLoi", function () {
         if (res.status === 403 && !(res.data && res.data.title)) return { thongBao: "Bạn không có quyền thực hiện thao tác này", truong: {} };
         if (res.status === 429) return { thongBao: "Bạn thao tác quá nhanh, vui lòng thử lại sau 1 phút", truong: {} };
         var d = res.data || {};
-        return { thongBao: d.title || "Đã xảy ra lỗi", truong: d.errors || {} };
+
+        // 400 do sai dữ liệu: API trả errors = { Email: ["..."], MatKhau: ["..."] } → gộp thành một câu
+        if (d.errors) {
+            var dong = [];
+            angular.forEach(d.errors, function (dsLoi) { dong = dong.concat(dsLoi); });
+            return { thongBao: dong.join(". "), truong: d.errors };
+        }
+        return { thongBao: d.title || "Đã xảy ra lỗi", truong: {} };
+    };
+});
+
+// ---------- Thông báo mang sang trang kế tiếp (tương đương TempData bên MVC) ----------
+app.factory("ThongBao", function () {
+    var noiDung = null;
+    return {
+        dat: function (chu) { noiDung = chu; },
+        lay: function () { var chu = noiDung; noiDung = null; return chu; }   // đọc xong thì xoá
     };
 });

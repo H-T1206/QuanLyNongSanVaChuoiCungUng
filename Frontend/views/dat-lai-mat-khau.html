@@ -1,0 +1,31 @@
+<div class="card mx-auto" style="max-width: 420px">
+    <div class="card-body">
+        <h4 class="mb-3">Đặt mật khẩu</h4>
+
+        <div class="alert alert-warning" ng-if="!token">
+            Liên kết không hợp lệ. Hãy mở đúng liên kết trong email, hoặc
+            <a href="#!/quen-mat-khau">yêu cầu liên kết mới</a>.
+        </div>
+        <div class="alert alert-danger py-2" ng-if="loi">{{ loi }}</div>
+
+        <form name="f" ng-show="token" ng-submit="f.$valid && form.xacNhan === form.matKhau && gui()" novalidate>
+            <div class="mb-3">
+                <label class="form-label">Mật khẩu mới</label>
+                <input type="password" name="matKhau" class="form-control" ng-model="form.matKhau" required ng-minlength="8" autocomplete="new-password" nut-xem-mat-khau />
+                <small class="text-danger" ng-if="f.$submitted && f.matKhau.$error.required">Vui lòng nhập mật khẩu</small>
+                <small class="text-danger" ng-if="f.$submitted && f.matKhau.$error.minlength">Mật khẩu tối thiểu 8 ký tự</small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nhập lại mật khẩu</label>
+                <input type="password" name="xacNhan" class="form-control" ng-model="form.xacNhan" autocomplete="new-password" nut-xem-mat-khau />
+                <small class="text-danger" ng-if="f.$submitted && f.matKhau.$valid && form.xacNhan !== form.matKhau">Mật khẩu nhập lại không khớp</small>
+            </div>
+            <button type="submit" class="btn btn-success w-100" ng-disabled="dangGui">
+                {{ dangGui ? "Đang lưu..." : "Lưu mật khẩu" }}
+            </button>
+            <p class="text-center mt-3 mb-0 small">
+                Liên kết đã hết hạn? <a href="#!/quen-mat-khau">Gửi lại liên kết</a>
+            </p>
+        </form>
+    </div>
+</div>
