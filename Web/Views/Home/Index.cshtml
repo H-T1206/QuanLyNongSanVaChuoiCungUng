@@ -7,11 +7,6 @@
     <h2 class="fw-semibold">Xin chào, @User.Identity!.Name</h2>
     <p class="mb-0 text-muted">
         Email: @User.FindFirst(ClaimTypes.Email)?.Value ·
-        Vai trò: @User.FindFirst(ClaimTypes.Role)?.Value
+        Vai trò: @VaiTroHienThi.LayTen(User.FindFirst(ClaimTypes.Role)?.Value ?? "")
     </p>
 </div>
-
-<p>
-    Chọn chức năng trên thanh menu. Các chức năng quản lý trang trại, lô nông sản, kiểm định,
-    kho và vận chuyển sẽ được bổ sung ở các buổi sau.
-</p>

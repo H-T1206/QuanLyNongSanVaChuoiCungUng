@@ -11,5 +11,7 @@ namespace API.Services
 
         public string? DiaChiIP =>
             accessor.HttpContext?.Connection.RemoteIpAddress?.ToString();
+        public string? VaiTro =>
+            accessor.HttpContext?.User.FindFirst("role")?.Value;
     }
 }

@@ -10,6 +10,7 @@ namespace BLL.Interfaces
     public interface INguoiDungHienTai
     {
         int? Id { get; }          // null nếu chưa đăng nhập
+        string? VaiTro { get; }   // ADMIN, NONG_DAN... lấy từ claim "role" trong JWT
         string? DiaChiIP { get; }
     }
 }

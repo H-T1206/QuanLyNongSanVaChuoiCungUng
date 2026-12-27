@@ -1,0 +1,4 @@
+.thanh-ben { width: 260px; min-height: calc(100vh - 56px); }
+.thanh-ben .nav-link { color: #212529; font-weight: 500; border-radius: .375rem; }
+.thanh-ben .nav-link:hover { color: #198754; }
+.thanh-ben .nav-link.active { background: #198754; color: #fff; font-weight: 600; }

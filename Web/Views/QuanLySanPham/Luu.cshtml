@@ -1,0 +1,69 @@
+﻿@model LuuSanPhamViewModel
+@{
+    var laSua = Model.Id is not null;
+    ViewData["Title"] = laSua ? "Sửa sản phẩm" : "Thêm sản phẩm";
+
+    // Dữ liệu cũ có nhóm nằm ngoài danh sách → vẫn hiện được
+    var dsNhom = SanPhamHienThi.Nhom.ToList();
+    if (!string.IsNullOrEmpty(Model.NhomSanPham) && !dsNhom.Contains(Model.NhomSanPham)) dsNhom.Add(Model.NhomSanPham);
+}
+
+<h3 class="mb-3">
+    @ViewData["Title"]
+    @if (laSua)
+    {
+        <span class="text-muted fs-5 ms-2">@Model.Ma</span>
+    }
+</h3>
+
+<div class="card" style="max-width: 680px">
+    <div class="card-body">
+        <form asp-action="@(laSua ? "Sua" : "Tao")" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+            <input type="hidden" asp-for="Ma" />
+
+            <div class="mb-3">
+                <label asp-for="Ten" class="form-label"></label>
+                <input asp-for="Ten" class="form-control" placeholder="VD: Cà chua bi" autofocus />
+                <span asp-validation-for="Ten" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label asp-for="NhomSanPham" class="form-label"></label>
+                    <select asp-for="NhomSanPham" class="form-select">
+                        <option value="">-- Chưa phân nhóm --</option>
+                        @foreach (var n in dsNhom)
+                        {
+                            <option value="@n">@n</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="DonViTinh" class="form-label"></label>
+                    <select asp-for="DonViTinh" class="form-select">
+                        @foreach (var d in SanPhamHienThi.DonViTinh)
+                        {
+                            <option value="@d">@d</option>
+                        }
+                    </select>
+                    <span asp-validation-for="DonViTinh" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="SoNgayBaoQuan" class="form-label"></label>
+                    <input asp-for="SoNgayBaoQuan" type="number" min="1" max="3650" class="form-control" />
+                    <span asp-validation-for="SoNgayBaoQuan" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">@(laSua ? "Lưu thay đổi" : "Thêm sản phẩm")</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Huỷ</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

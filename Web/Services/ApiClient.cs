@@ -17,6 +17,8 @@ namespace Web.Services
             => GuiAsync<T>(() => duLieu is null
                 ? http.PutAsync(duongDan, null)
                 : http.PutAsJsonAsync(duongDan, duLieu));
+        public Task<KetQuaApi<T>> DeleteAsync<T>(string duongDan)
+            => GuiAsync<T>(() => http.DeleteAsync(duongDan));
 
         private static async Task<KetQuaApi<T>> GuiAsync<T>(Func<Task<HttpResponseMessage>> gui)
         {

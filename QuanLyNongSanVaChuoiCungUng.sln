@@ -17,8 +17,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "database", "database", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 	ProjectSection(SolutionItems) = preProject
-		E:\PhatTrienPhanMemHuongDichVu\BTL_PTPMHDV.sql = E:\PhatTrienPhanMemHuongDichVu\BTL_PTPMHDV.sql
+		..\BTL_PTPMHDV.sql = ..\BTL_PTPMHDV.sql
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APIGateway", "APIGateway\APIGateway.csproj", "{D11C9C40-DA11-43EB-9569-2CE489460878}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -50,6 +52,10 @@ Global
 		{F446987B-63E2-4F8A-8186-43152DAC0332}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F446987B-63E2-4F8A-8186-43152DAC0332}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F446987B-63E2-4F8A-8186-43152DAC0332}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D11C9C40-DA11-43EB-9569-2CE489460878}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D11C9C40-DA11-43EB-9569-2CE489460878}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D11C9C40-DA11-43EB-9569-2CE489460878}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D11C9C40-DA11-43EB-9569-2CE489460878}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

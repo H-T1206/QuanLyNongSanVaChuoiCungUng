@@ -16,6 +16,7 @@ namespace BLL
             => repo.GhiAsync(new NhatKyHeThong
             {
                 TaiKhoanId = nguoiDung.Id,
+
                 HanhDong = hanhDong,
                 TenBang = tenBang,
                 IdBanGhi = idBanGhi,

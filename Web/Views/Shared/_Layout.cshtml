@@ -1,7 +1,8 @@
-﻿@{
+﻿@using System.Security.Claims
+@{
     var daDangNhap = User.Identity?.IsAuthenticated == true;
-    var laAdmin = User.IsInRole("ADMIN");
-    var tenVaiTro = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value switch
+    var vaiTro = User.FindFirst(ClaimTypes.Role)?.Value ?? "";
+    var tenVaiTro = vaiTro switch
     {
         "ADMIN" => "Quản trị viên",
         "NONG_DAN" => "Nông dân",
@@ -9,6 +10,21 @@
         "SIEU_THI" => "Siêu thị",
         _ => ""
     };
+    var controllerHienTai = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+
+    var menu = new List<(string Nhom, string Ten, string Controller, string VaiTro)>
+    {
+        ("",          "Trang chủ",               "Home",           "*"),
+        // Buổi 3: ("Quản lý thông tin", "Quản lý sản phẩm", "SanPham", "ADMIN"),
+        ("", "Quản lý tài khoản và phân quyền", "QuanLyTaiKhoan", "ADMIN"),
+        ("",  "Quản lý sản phẩm",        "QuanLySanPham",  "ADMIN"),
+        ("",  "Nhật ký hệ thống",        "NhatKy",         "ADMIN"),
+       
+
+    };
+
+    bool DuocThay(string dsVaiTro) => dsVaiTro == "*" || dsVaiTro.Split(',').Contains(vaiTro);
+    var menuCuaToi = menu.Where(m => DuocThay(m.VaiTro)).GroupBy(m => m.Nhom);
 }
 <!DOCTYPE html>
 <html lang="vi">
@@ -20,67 +36,89 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-success mb-4">
-            <div class="container">
-                <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">Agri Supply Chain</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuChinh">
+
+    @* ===================== Thanh trên ===================== *@
+    <header class="navbar navbar-dark bg-success sticky-top px-3 thanh-tren">
+        <div class="d-flex align-items-center gap-2">
+            @if (daDangNhap)
+            {
+                <button class="navbar-toggler d-lg-none border-0" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#thanhBen" aria-label="Mở menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
+            }
+            <a class="navbar-brand fw-semibold m-0" asp-controller="Home" asp-action="Index">Agri Supply Chain</a>
+        </div>
 
-                <div class="collapse navbar-collapse" id="menuChinh">
-                    @if (daDangNhap)
-                    {
-                        <ul class="navbar-nav me-auto">
-                            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
-                            @if (laAdmin)
-                            {
-                                <li class="nav-item"><a class="nav-link" asp-controller="QuanLyTaiKhoan" asp-action="Index">Quản lý tài khoản</a></li>
-                                <li class="nav-item"><a class="nav-link" asp-controller="NhatKy" asp-action="Index">Nhật ký hệ thống</a></li>
-                            }
-                        </ul>
-                        <div class="d-flex align-items-center gap-3">
-                            <span class="navbar-text text-white small">
-                                @User.Identity!.Name <span class="badge bg-light text-success ms-1">@tenVaiTro</span>
-                            </span>
-                            <form asp-controller="XacThuc" asp-action="DangXuat" method="post" class="m-0">
-                                <button type="submit" class="btn btn-sm btn-outline-light">Đăng xuất</button>
-                            </form>
-                        </div>
-                    }
-                    else
-                    {
-                        <ul class="navbar-nav ms-auto">
-                            <li class="nav-item"><a class="nav-link" asp-controller="XacThuc" asp-action="DangNhap">Đăng nhập</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-controller="XacThuc" asp-action="DangKy">Đăng ký</a></li>
-                        </ul>
-                    }
-                </div>
-            </div>
-        </nav>
+        <div class="d-flex align-items-center gap-3">
+            @if (daDangNhap)
+            {
+                <span class="navbar-text text-white small d-none d-sm-inline">
+                    @User.Identity!.Name <span class="badge bg-light text-success ms-1">@tenVaiTro</span>
+                </span>
+                <form asp-controller="XacThuc" asp-action="DangXuat" method="post" class="m-0">
+                    <button type="submit" class="btn btn-sm btn-outline-light">Đăng xuất</button>
+                </form>
+            }
+            else
+            {
+                <a class="nav-link text-white" asp-controller="XacThuc" asp-action="DangNhap">Đăng nhập</a>
+                <a class="nav-link text-white" asp-controller="XacThuc" asp-action="DangKy">Đăng ký</a>
+            }
+        </div>
     </header>
 
-    <main class="container flex-grow-1 pb-4">
-        @if (TempData["ThongBao"] is string thongBao)
-        {
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                @thongBao
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        }
+    @if (daDangNhap)
+    {
+        @* ===================== Đã đăng nhập: sidebar + nội dung ===================== *@
+        <div class="container-fluid flex-grow-1">
+            <div class="row h-100">
+                <aside class="col-lg-2 p-0 border-end bg-light thanh-ben-khung">
+                    <div class="offcanvas-lg offcanvas-start bg-light" tabindex="-1" id="thanhBen">
+                        <div class="offcanvas-header border-bottom">
+                            <h6 class="offcanvas-title mb-0">Menu</h6>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                    data-bs-target="#thanhBen" aria-label="Đóng"></button>
+                        </div>
+                        <div class="offcanvas-body d-block p-2 thanh-ben">
+                            @foreach (var nhom in menuCuaToi)
+                            {
+                                @if (!string.IsNullOrEmpty(nhom.Key))
+                                {
+                                    <div class="tieu-de-nhom">@nhom.Key</div>
+                                }
+                                <nav class="nav flex-column mb-2">
+                                    @foreach (var muc in nhom)
+                                    {
+                                        var dangMo = string.Equals(controllerHienTai, muc.Controller,
+                                        StringComparison.OrdinalIgnoreCase);
+                                        <a class="nav-link @(dangMo ? "active" : "")"
+                                           asp-controller="@muc.Controller" asp-action="Index">@muc.Ten</a>
+                                    }
+                                </nav>
+                            }
+                        </div>
+                    </div>
+                </aside>
 
-        @if (TempData["Loi"] is string loi)
-        {
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                @loi
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <main class="col-lg-10 px-4 py-4">
+                    <partial name="_ThongBao" />
+                    @RenderBody()
+                </main>
             </div>
-        }
-        @RenderBody()
-    </main>
+        </div>
+    }
+    else
+    {
+        @* ===================== Chưa đăng nhập: chỉ nội dung, căn giữa ===================== *@
+        <main class="container flex-grow-1 py-4">
+            <partial name="_ThongBao" />
+            @RenderBody()
+        </main>
+    }
 
-    <footer class="border-top py-3 text-muted small">
-        <div class="container">&copy; 2026 Agri Supply Chain - Hệ thống quản lý nông sản và chuỗi cung ứng</div>
+    <footer class="border-top py-2 text-muted small text-center">
+        &copy; 2026 Agri Supply Chain - Hệ thống quản lý nông sản và chuỗi cung ứng
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

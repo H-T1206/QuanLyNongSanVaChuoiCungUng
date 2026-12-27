@@ -1,31 +1,46 @@
-html {
-  font-size: 14px;
+﻿html {
+    font-size: 15px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+/* Sidebar cao bằng màn hình trừ thanh trên */
+@media (min-width: 992px) {
+    .thanh-ben-khung {
+        min-height: calc(100vh - 56px);
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+/* Tiêu đề nhóm menu: chữ nhỏ, in hoa, màu xám */
+.thanh-ben .tieu-de-nhom {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+    padding: 0.75rem 0.75rem 0.25rem;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+/* Mục menu */
+.thanh-ben .nav-link {B
+    color: #212529;
+    border-radius: 0.375rem;
+    padding: 0.45rem 0.75rem;
+    margin-bottom: 2px;
+    font-weight: 500;
 }
 
-body {
-  margin-bottom: 60px;
+.thanh-ben .nav-link:hover {
+    background-color: #e9ecef;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
+/* Mục đang mở: nền xanh, chữ trắng */
+    .thanh-ben .nav-link.active {
+        background-color: #198754;
+        color: #fff;
+        font-weight: 600;
+    }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Bootstrap 5.3 lấy màu link menu từ biến CSS → đặt lại biến cho sidebar */
+.thanh-ben .nav {
+    --bs-nav-link-color: #212529;
+    --bs-nav-link-hover-color: #198754;
 }

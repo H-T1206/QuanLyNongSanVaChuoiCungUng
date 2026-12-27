@@ -13,6 +13,7 @@ using Serilog;
 using StackExchange.Redis;
 using System.Text;
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,7 +29,7 @@ var sqlCs = builder.Configuration.GetConnectionString("SqlServer")
             ?? throw new InvalidOperationException("Thiếu ConnectionStrings:SqlServer");
 builder.Services.AddSingleton<IDbConnectionFactory>(new SqlConnectionFactory(sqlCs));
 
-// ---------- Redis (3.2) ----------
+// ---------- Redis ----------
 var redisCs = builder.Configuration.GetConnectionString("Redis")
               ?? throw new InvalidOperationException("Thiếu ConnectionStrings:Redis");
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
@@ -87,16 +88,21 @@ builder.Services.AddScoped<IVaiTroRepository, VaiTroRepository>();
 builder.Services.AddScoped<ITaiKhoanRepository, TaiKhoanRepository>();
 builder.Services.AddScoped<ITokenLamMoiRepository, TokenLamMoiRepository>();
 builder.Services.AddScoped<IMaDatLaiMatKhauRepository, MaDatLaiMatKhauRepository>();
-builder.Services.AddScoped<INhatKyRepository, NhatKyRepository>();                     // 3.3
+builder.Services.AddScoped<INhatKyRepository, NhatKyRepository>();    
+builder.Services.AddScoped<ISanPhamRepository, SanPhamRepository>();
+builder.Services.AddScoped<ITrangTraiRepository, TrangTraiRepository>();
 
 builder.Services.AddScoped<IVaiTroBusiness, VaiTroBusiness>();
 builder.Services.AddScoped<IXacThucBusiness, XacThucBusiness>();
 builder.Services.AddScoped<IMatKhauBusiness, MatKhauBusiness>();
 builder.Services.AddScoped<INhatKyBusiness, NhatKyBusiness>();                         // 3.3
-builder.Services.AddScoped<ITaiKhoanBusiness, TaiKhoanBusiness>();                     // 3.3
+builder.Services.AddScoped<ITaiKhoanBusiness, TaiKhoanBusiness>();        
+builder.Services.AddScoped<ISanPhamBusiness, SanPhamBusiness>();
+builder.Services.AddScoped<ITrangTraiBusiness, TrangTraiBusiness>();
 
 builder.Services.AddSingleton<ITokenService, TokenService>();
 builder.Services.AddSingleton<IEmailService, SmtpEmailService>();
+builder.Services.AddSingleton<IBoNhoDem, BoNhoDemRedis>();   // cache dùng Redis
 
 // ---------- Xử lý lỗi chung ----------
 builder.Services.AddProblemDetails();
@@ -135,6 +141,10 @@ builder.Services.AddSwaggerGen(c =>
 var app = builder.Build();
 
 app.UseExceptionHandler();
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor
+});
 app.UseSerilogRequestLogging();
 
 if (app.Environment.IsDevelopment())
