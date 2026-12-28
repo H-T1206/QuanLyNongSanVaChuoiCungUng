@@ -8,7 +8,7 @@
         </div>
         <div class="alert alert-danger py-2" ng-if="loi">{{ loi }}</div>
 
-        <form name="f" ng-show="token" ng-submit="f.$valid && form.xacNhan === form.matKhau && gui()" novalidate>
+        <form name="f" ng-show="token" ng-submit="f.$valid && form.xacNhan === form.matKhau && luu()" novalidate>
             <div class="mb-3">
                 <label class="form-label">Mật khẩu mới</label>
                 <input type="password" name="matKhau" class="form-control" ng-model="form.matKhau" required ng-minlength="8" autocomplete="new-password" nut-xem-mat-khau />

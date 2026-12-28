@@ -4,7 +4,7 @@
         <p class="text-muted small">Tài khoản tự đăng ký có vai trò Nông dân. Đại lý và Siêu thị do quản trị viên cấp.</p>
         <div class="alert alert-danger py-2" ng-if="loi">{{ loi }}</div>
 
-        <form name="f" ng-submit="f.$valid && form.xacNhan === form.matKhau && gui()" novalidate>
+        <form name="f" ng-submit="f.$valid && form.xacNhan === form.matKhau && dangKy()" novalidate>
             <div class="mb-3">
                 <label class="form-label">Email</label>
                 <input type="email" name="email" class="form-control" ng-model="form.email" required autofocus />

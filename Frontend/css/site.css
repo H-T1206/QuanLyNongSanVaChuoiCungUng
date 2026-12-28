@@ -1,4 +1,12 @@
-.thanh-ben { width: 260px; min-height: calc(100vh - 56px); }
+[ng-cloak] { display: none !important; }
+
+.thanh-tren { position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 10; }
+.thanh-ben { position: fixed; top: 56px; left: 0; bottom: 0; width: 260px; overflow-y: auto; }
+.noi-dung { padding: 80px 24px 24px; }
+.co-menu { margin-left: 260px; }
+
 .thanh-ben .nav-link { color: #212529; font-weight: 500; border-radius: .375rem; }
 .thanh-ben .nav-link:hover { color: #198754; }
 .thanh-ben .nav-link.active { background: #198754; color: #fff; font-weight: 600; }
+
+.pagination { --bs-pagination-color: #198754; --bs-pagination-active-bg: #198754; --bs-pagination-active-border-color: #198754; }

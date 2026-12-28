@@ -4,7 +4,7 @@
         <div class="alert alert-success py-2" ng-if="thongBao">{{ thongBao }}</div>
         <div class="alert alert-danger py-2" ng-if="loi">{{ loi }}</div>
 
-        <form name="f" ng-submit="f.$valid && gui()" novalidate>
+        <form name="f" ng-submit="f.$valid && dangNhap()" novalidate>
             <div class="mb-3">
                 <label class="form-label">Email</label>
                 <input type="email" name="email" class="form-control" ng-model="form.email" required autofocus />

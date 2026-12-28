@@ -1,0 +1,87 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Quản lý tài khoản và phân quyền</h3>
+    <a href="#!/quan-ly-tai-khoan/tao" class="btn btn-success">+ Tạo tài khoản</a>
+</div>
+
+<div class="alert alert-success py-2" ng-if="thongBao">{{ thongBao }}</div>
+<div class="alert alert-danger py-2" ng-if="loi">{{ loi }}</div>
+
+<!-- Tìm kiếm -->
+<form ng-submit="tim()" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="text" class="form-control" ng-model="dieuKien.tuKhoa" placeholder="Tìm theo email hoặc họ tên" />
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" ng-model="dieuKien.vaiTro" ng-options="ma as ten for (ma, ten) in vaiTros">
+            <option value="">-- Tất cả vai trò --</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select class="form-select" ng-model="dieuKien.biKhoa">
+            <option value="">-- Trạng thái --</option>
+            <option value="false">Không khoá</option>
+            <option value="true">Bị khoá</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-success">Tìm</button>
+    </div>
+</form>
+
+<p class="text-muted small mb-2" ng-if="kq">Tìm thấy {{ kq.tongSoBanGhi }} tài khoản</p>
+
+<!-- Bảng danh sách -->
+<div class="table-responsive" ng-if="kq">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Email</th>
+                <th>Họ tên</th>
+                <th>SĐT</th>
+                <th>Vai trò</th>
+                <th>Trạng thái</th>
+                <th>Đăng nhập cuối</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-if="kq.duLieu.length === 0">
+                <td colspan="8" class="text-center text-muted py-4">Không có tài khoản nào</td>
+            </tr>
+            <tr ng-repeat="tk in kq.duLieu">
+                <td>{{ tk.id }}</td>
+                <td>{{ tk.email }}</td>
+                <td>{{ tk.hoTen }}</td>
+                <td>{{ tk.soDienThoai }}</td>
+                <td><span class="badge bg-secondary">{{ vaiTros[tk.vaiTro] }}</span></td>
+                <td>
+                    <span class="badge bg-danger" ng-if="tk.biKhoa">Bị khoá</span>
+                    <span class="badge bg-warning text-dark" ng-if="!tk.biKhoa && !tk.daDatMatKhau">Chưa kích hoạt</span>
+                    <span class="badge bg-success" ng-if="!tk.biKhoa && tk.daDatMatKhau">Hoạt động</span>
+                </td>
+                <td class="small text-nowrap">{{ (tk.lanDangNhapCuoi | ngayGio) || "Chưa đăng nhập" }}</td>
+                <td>
+                    <span class="text-muted small" ng-if="tk.id === idCuaToi">(tài khoản của bạn)</span>
+                    <div class="d-flex gap-2" ng-if="tk.id !== idCuaToi">
+                        <select class="form-select form-select-sm" style="min-width: 130px" ng-model="tk.vaiTroMoi"
+                                ng-options="ma as ten for (ma, ten) in vaiTros"></select>
+                        <button class="btn btn-sm btn-outline-primary" ng-click="doiVaiTro(tk)"
+                                ng-disabled="tk.vaiTroMoi === tk.vaiTro">Đổi</button>
+                        <button class="btn btn-sm btn-outline-danger" ng-if="!tk.biKhoa" ng-click="khoa(tk)">Khoá</button>
+                        <button class="btn btn-sm btn-outline-success text-nowrap" ng-if="tk.biKhoa" ng-click="moKhoa(tk)">Mở khoá</button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Phân trang -->
+<nav ng-if="cacTrang.length > 1">
+    <ul class="pagination justify-content-center">
+        <li class="page-item" ng-repeat="t in cacTrang" ng-class="{ active: t === kq.trang }">
+            <button class="page-link" ng-click="taiTrang(t)">{{ t }}</button>
+        </li>
+    </ul>
+</nav>
