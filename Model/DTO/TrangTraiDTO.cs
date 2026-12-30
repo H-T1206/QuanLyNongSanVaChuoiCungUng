@@ -13,6 +13,7 @@ namespace Model
         public string? TuKhoa { get; set; }          // mã, tên trang trại hoặc tên chủ
         public string? Tinh { get; set; }
         public int? ChuTrangTraiId { get; set; }     // Admin lọc theo chủ; nông dân bị BLL ghi đè bằng Id của mình
+        public string? SapXep { get; set; }   // ten, ten_giam, dien_tich, dien_tich_giam
     }
 
     public class LuuTrangTraiRequest

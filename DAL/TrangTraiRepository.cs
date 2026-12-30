@@ -30,7 +30,12 @@ namespace DAL
                 SELECT COUNT(*) " + dieuKien + @";
 
                 SELECT " + CotTrangTrai + dieuKien + @"
-                ORDER BY tt.Id DESC
+                ORDER BY
+                    CASE WHEN @SapXep = 'ten' THEN tt.Ten END,
+                    CASE WHEN @SapXep = 'ten_giam' THEN tt.Ten END DESC,
+                    CASE WHEN @SapXep = 'dien_tich' THEN tt.DienTichHa END,
+                    CASE WHEN @SapXep = 'dien_tich_giam' THEN tt.DienTichHa END DESC,
+                    tt.Id DESC
                 OFFSET @BoQua ROWS FETCH NEXT @SoDong ROWS ONLY;";
 
             var thamSo = new
@@ -38,6 +43,7 @@ namespace DAL
                 TuKhoa = string.IsNullOrWhiteSpace(dk.TuKhoa) ? null : $"%{dk.TuKhoa.Trim()}%",
                 Tinh = string.IsNullOrWhiteSpace(dk.Tinh) ? null : dk.Tinh.Trim(),
                 dk.ChuTrangTraiId,
+                dk.SapXep,
                 BoQua = (long)(dk.Trang - 1) * dk.SoDong,
                 dk.SoDong
             };

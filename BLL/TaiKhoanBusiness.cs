@@ -87,7 +87,9 @@ namespace BLL
             var taiKhoan = await LayHoacBao404Async(id);
             var vaiTroMoi = yeuCau.VaiTro.Trim().ToUpperInvariant();
             if (taiKhoan.MaVaiTro == vaiTroMoi) return;
-
+            if (await taiKhoanRepo.DangDuocGanAsync(id))
+                throw new NghiepVuException(409,
+                    "Tài khoản đang quản lý trang trại, đại lý hoặc siêu thị nên không đổi được vai trò");
             await taiKhoanRepo.CapNhatVaiTroAsync(id, VaiTroHeThong.LayId[vaiTroMoi], IdAdmin());
             await tokenRepo.ThuHoiTatCaAsync(id);          // token cũ còn vai trò cũ → bắt đăng nhập lại
             await nhatKy.GhiAsync("DOI_VAI_TRO", TenBang, id.ToString(),

@@ -1,0 +1,81 @@
+<h3 class="mb-3">Nhật ký hệ thống</h3>
+<div class="alert alert-danger py-2" ng-if="loi">{{ loi }}</div>
+
+<!-- Lọc theo người dùng, loại thao tác, khoảng thời gian -->
+<form class="row g-2 mb-3" ng-submit="taiTrang(1)">
+    <div class="col-md-3">
+        <input type="text" class="form-control" ng-model="timKiem.nguoi" placeholder="Người thao tác (email)" />
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" ng-model="timKiem.hanhDong" ng-options="ma as hd.ten for (ma, hd) in hanhDong">
+            <option value="">-- Tất cả thao tác --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <div class="input-group">
+            <span class="input-group-text">Từ</span>
+            <input type="date" class="form-control" ng-model="timKiem.tuNgay" />
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="input-group">
+            <span class="input-group-text">Đến</span>
+            <input type="date" class="form-control" ng-model="timKiem.denNgay" />
+        </div>
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" ng-model="timKiem.bang" ng-options="ma as ten for (ma, ten) in tenBang">
+            <option value="">-- Tất cả đối tượng --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="text" class="form-control" ng-model="timKiem.id" placeholder="Mã bản ghi (vd: 3)" />
+    </div>
+    <div class="col-md-3 d-grid">
+        <button type="submit" class="btn btn-outline-success">Lọc</button>
+    </div>
+    <div class="col-md-3 d-grid">
+        <button type="button" class="btn btn-outline-secondary" ng-click="boLoc()">Bỏ lọc</button>
+    </div>
+</form>
+
+<!-- Bảng nhật ký -->
+<p class="text-muted small mb-2">Có {{ kq.tongSoBanGhi }} dòng nhật ký</p>
+<table class="table table-sm table-hover align-middle small">
+    <thead class="table-light">
+        <tr>
+            <th>Thời gian</th>
+            <th>Người thao tác</th>
+            <th>Hành động</th>
+            <th>Đối tượng</th>
+            <th>Thay đổi</th>
+            <th>IP</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr ng-repeat="nk in kq.duLieu">
+            <td class="text-nowrap">{{ nk.ngayTao | ngayGio }}</td>
+            <td>{{ nk.emailNguoiThaoTac || "Hệ thống" }}</td>
+            <td><span class="badge" ng-class="hanhDong[nk.hanhDong].mau">{{ hanhDong[nk.hanhDong].ten }}</span></td>
+            <td class="text-nowrap">{{ tenBang[nk.tenBang] }} #{{ nk.idBanGhi }}</td>
+            <td>
+                <!-- Giá trị cũ → giá trị mới -->
+                <span class="text-muted">{{ docGiaTri(nk.giaTriCu) }}</span>
+                <span ng-if="nk.giaTriCu && nk.giaTriMoi">→</span>
+                {{ docGiaTri(nk.giaTriMoi) }}
+            </td>
+            <td class="text-muted">{{ nk.diaChiIP }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- Phân trang -->
+<ul class="pagination justify-content-center" ng-if="kq.tongSoTrang > 1">
+    <li class="page-item" ng-class="{ disabled: kq.trang === 1 }">
+        <button class="page-link" ng-click="taiTrang(kq.trang - 1)">Trước</button>
+    </li>
+    <li class="page-item disabled"><span class="page-link">Trang {{ kq.trang }} / {{ kq.tongSoTrang }}</span></li>
+    <li class="page-item" ng-class="{ disabled: kq.trang === kq.tongSoTrang }">
+        <button class="page-link" ng-click="taiTrang(kq.trang + 1)">Sau</button>
+    </li>
+</ul>

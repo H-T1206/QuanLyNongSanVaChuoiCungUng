@@ -126,5 +126,18 @@ namespace DAL
                 WHERE Id = @Id AND DaXoa = 0";
             await conn.ExecuteAsync(sql, new { Id = id, VaiTroId = vaiTroId, NguoiCapNhat = nguoiCapNhat });
         }
+
+        // Tài khoản đang là chủ trang trại hoặc đang quản lý đại lý, siêu thị
+        public async Task<bool> DangDuocGanAsync(int id)
+        {
+            using var conn = db.CreateConnection();
+            const string sql = @"
+                SELECT CASE WHEN
+                       EXISTS (SELECT 1 FROM TrangTrai WHERE ChuTrangTraiId = @Id AND DaXoa = 0)
+                    OR EXISTS (SELECT 1 FROM DaiLy WHERE TaiKhoanQuanLyId = @Id AND DaXoa = 0)
+                    OR EXISTS (SELECT 1 FROM SieuThi WHERE TaiKhoanQuanLyId = @Id AND DaXoa = 0)
+                THEN 1 ELSE 0 END";
+            return await conn.ExecuteScalarAsync<bool>(sql, new { Id = id });
+        }
     }
 }

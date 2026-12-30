@@ -12,6 +12,7 @@ namespace Model
 
         public string? TuKhoa { get; set; }   // tìm theo mã hoặc tên
         public string? Nhom { get; set; }     // Rau, Củ, Quả, Hạt...
+        public string? SapXep { get; set; }   // ten, ten_giam, bao_quan, bao_quan_giam
     }
 
     // Dùng chung cho cả thêm (POST) và sửa (PUT)

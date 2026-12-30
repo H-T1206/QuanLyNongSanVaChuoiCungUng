@@ -1,4 +1,5 @@
 ﻿using BLL;
+using BLL.Interfaces;
 using DAL;
 using Model;
 using Moq;
@@ -11,6 +12,8 @@ namespace Tests.Unit
         private readonly Mock<ITokenLamMoiRepository> _tokenRepo = new();
         private readonly Mock<ITokenService> _tokenService = new();
         private readonly XacThucBusiness _business;
+        private readonly Mock<INhatKyRepository> _nhatKyRepo = new();
+        private readonly Mock<INguoiDungHienTai> _nguoiDung = new();
 
         public XacThucBusinessTests()
         {
@@ -19,7 +22,8 @@ namespace Tests.Unit
             _tokenService.Setup(t => t.TaoAccessToken(It.IsAny<TaiKhoan>()))
                          .Returns(("access-token", DateTime.UtcNow.AddMinutes(15)));
             _business = new XacThucBusiness(_taiKhoanRepo.Object, _tokenRepo.Object,
-                                            _tokenService.Object, new CauHinhJwt { RefreshTokenNgay = 7 });
+                                _tokenService.Object, new CauHinhJwt { RefreshTokenNgay = 7 },
+                                _nhatKyRepo.Object, _nguoiDung.Object);
         }
 
         private static TaiKhoan TaoTaiKhoan(string matKhau, bool biKhoa = false) => new()
@@ -100,6 +104,18 @@ namespace Tests.Unit
             Assert.Equal("refresh-goc", ketQua.RefreshToken);
             _tokenRepo.Verify(r => r.ThemAsync(It.Is<TokenLamMoi>(
                 t => t.TokenBam == "bam-refresh-goc" && t.TaiKhoanId == 10)), Times.Once);
+        }
+
+        [Fact]
+        public async Task DangNhap_DungThongTin_GhiNhatKyDangNhap()
+        {
+            _taiKhoanRepo.Setup(r => r.LayTheoEmailAsync("nongdan@test.vn")).ReturnsAsync(TaoTaiKhoan("DungMatKhau1"));
+
+            await _business.DangNhapAsync(
+                new DangNhapRequest { Email = "nongdan@test.vn", MatKhau = "DungMatKhau1" });
+
+            _nhatKyRepo.Verify(r => r.GhiAsync(It.Is<NhatKyHeThong>(
+                n => n.HanhDong == "DANG_NHAP" && n.TaiKhoanId == 10)), Times.Once);
         }
 
         [Fact]

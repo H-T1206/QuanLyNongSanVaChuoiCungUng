@@ -1,5 +1,7 @@
-﻿using DAL;
+﻿using BLL.Interfaces;
+using DAL;
 using Model;
+using System.Text.Json;
 
 namespace BLL
 {
@@ -7,7 +9,9 @@ namespace BLL
         ITaiKhoanRepository taiKhoanRepo,
         ITokenLamMoiRepository tokenRepo,
         ITokenService tokenService,
-        CauHinhJwt cauHinh) : IXacThucBusiness
+        CauHinhJwt cauHinh,
+        INhatKyRepository nhatKyRepo,
+        INguoiDungHienTai nguoiDung) : IXacThucBusiness
     {
         private const byte VaiTroAdmin = 1;
         private const byte VaiTroNongDan = 2;
@@ -30,6 +34,17 @@ namespace BLL
                 MaVaiTro = "NONG_DAN"
             };
             taiKhoan.Id = await taiKhoanRepo.ThemAsync(taiKhoan);
+
+            await nhatKyRepo.GhiAsync(new NhatKyHeThong
+            {
+                TaiKhoanId = taiKhoan.Id,
+                HanhDong = "DANG_KY",
+                TenBang = "TaiKhoan",
+                IdBanGhi = taiKhoan.Id.ToString(),
+                GiaTriMoi = JsonSerializer.Serialize(new { taiKhoan.Email, taiKhoan.HoTen, VaiTro = taiKhoan.MaVaiTro }),
+                DiaChiIP = nguoiDung.DiaChiIP
+            });
+
             return ChuyenThongTin(taiKhoan);
         }
 
@@ -49,6 +64,15 @@ namespace BLL
             var refreshToken = tokenService.TaoRefreshToken();
             var banGhiToken = TaoBanGhiToken(taiKhoan.Id, refreshToken);
             await tokenRepo.ThemAsync(banGhiToken);
+
+            await nhatKyRepo.GhiAsync(new NhatKyHeThong
+            {
+                TaiKhoanId = taiKhoan.Id,
+                HanhDong = "DANG_NHAP",
+                TenBang = "TaiKhoan",
+                IdBanGhi = taiKhoan.Id.ToString(),
+                DiaChiIP = nguoiDung.DiaChiIP
+            });
 
             return TaoKetQua(taiKhoan, refreshToken, banGhiToken.HetHanLuc);
         }

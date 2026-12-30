@@ -13,5 +13,9 @@ namespace Model
         public string? TenBang { get; set; }    // vd TaiKhoan
         public string? IdBanGhi { get; set; }   // vd 5
         public int? TaiKhoanId { get; set; }    // người thao tác
+        public string? NguoiThaoTac { get; set; }   // một phần email, vd "admin"
+        public string? HanhDong { get; set; }       // vd KHOA_TAI_KHOAN
+        public DateTime? TuNgay { get; set; }
+        public DateTime? DenNgay { get; set; }
     }
 }

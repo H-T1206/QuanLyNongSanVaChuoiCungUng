@@ -24,7 +24,11 @@ namespace DAL
                 LEFT JOIN TaiKhoan tk ON tk.Id = nk.TaiKhoanId
                 WHERE (@TenBang IS NULL OR nk.TenBang = @TenBang)
                   AND (@IdBanGhi IS NULL OR nk.IdBanGhi = @IdBanGhi)
-                  AND (@TaiKhoanId IS NULL OR nk.TaiKhoanId = @TaiKhoanId)";
+                                    AND (@TaiKhoanId IS NULL OR nk.TaiKhoanId = @TaiKhoanId)
+                  AND (@NguoiThaoTac IS NULL OR tk.Email LIKE @NguoiThaoTac)
+                  AND (@HanhDong IS NULL OR nk.HanhDong = @HanhDong)
+                  AND (@TuNgay IS NULL OR nk.NgayTao >= @TuNgay)
+                  AND (@DenNgay IS NULL OR nk.NgayTao < DATEADD(DAY, 1, @DenNgay))";
 
             const string sql = @"
                 SELECT COUNT(*) " + tuVaDieuKien + @";
@@ -40,6 +44,10 @@ namespace DAL
                 TenBang = string.IsNullOrWhiteSpace(dk.TenBang) ? null : dk.TenBang.Trim(),
                 IdBanGhi = string.IsNullOrWhiteSpace(dk.IdBanGhi) ? null : dk.IdBanGhi.Trim(),
                 dk.TaiKhoanId,
+                NguoiThaoTac = string.IsNullOrWhiteSpace(dk.NguoiThaoTac) ? null : $"%{dk.NguoiThaoTac.Trim()}%",
+                HanhDong = string.IsNullOrWhiteSpace(dk.HanhDong) ? null : dk.HanhDong.Trim(),
+                dk.TuNgay,
+                dk.DenNgay,
                 BoQua = (long)(dk.Trang - 1) * dk.SoDong,
                 dk.SoDong
             };

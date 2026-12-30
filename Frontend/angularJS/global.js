@@ -10,7 +10,7 @@ var TEN_VAI_TRO = {
 var app = angular.module("agriApp", ["ngRoute"]);
 
 // ---------- Địa chỉ nào mở trang nào ----------
-// congKhai: chưa đăng nhập cũng xem được; vaiTro: chỉ vai trò này được vào
+// congKhai: chưa đăng nhập cũng xem được; vaiTro: chỉ các vai trò này được vào
 app.config(function ($routeProvider) {
     $routeProvider
         .when("/dang-nhap", { templateUrl: "views/xac-thuc/dang-nhap.html", controller: "LoginCtrl", congKhai: true })
@@ -19,6 +19,11 @@ app.config(function ($routeProvider) {
         .when("/dat-lai-mat-khau", { templateUrl: "views/xac-thuc/dat-lai-mat-khau.html", controller: "DatLaiMatKhauCtrl", congKhai: true })
         .when("/khong-co-quyen", { templateUrl: "views/xac-thuc/khong-co-quyen.html", congKhai: true })
         .when("/trang-chu", { templateUrl: "views/trang-chu/trang-chu.html", controller: "TrangChuCtrl" })
+        .when("/quan-ly-trang-trai", { templateUrl: "views/quan-ly-trang-trai/danh-sach.html", controller: "TrangTraiCtrl", vaiTro: ["ADMIN", "NONG_DAN"] })
+        .when("/quan-ly-san-pham", { templateUrl: "views/quan-ly-san-pham/danh-sach.html", controller: "SanPhamCtrl", vaiTro: "ADMIN" })
+        .when("/quan-ly-dai-ly-sieu-thi", { templateUrl: "views/quan-ly-dai-ly-sieu-thi/danh-sach.html", controller: "DaiLySieuThiCtrl", vaiTro: "ADMIN" })
+        .when("/quan-ly-tai-khoan", { templateUrl: "views/quan-ly-tai-khoan/danh-sach.html", controller: "TaiKhoanCtrl", vaiTro: "ADMIN" })
+        .when("/nhat-ky", { templateUrl: "views/nhat-ky/danh-sach.html", controller: "NhatKyCtrl", vaiTro: "ADMIN" })
         .otherwise({ redirectTo: "/trang-chu" });
 });
 
@@ -32,7 +37,7 @@ app.run(function ($rootScope, $location) {
         if (!phien) {                                      // chưa đăng nhập
             suKien.preventDefault();
             $location.path("/dang-nhap");
-        } else if (trang.vaiTro && trang.vaiTro !== phien.taiKhoan.vaiTro) {   // sai vai trò
+        } else if (trang.vaiTro && trang.vaiTro.indexOf(phien.taiKhoan.vaiTro) < 0) {   // sai vai trò
             suKien.preventDefault();
             $location.path("/khong-co-quyen");
         }

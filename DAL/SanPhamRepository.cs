@@ -22,13 +22,19 @@ namespace DAL
             const string sql = @"
                 SELECT COUNT(*) " + tuVaDieuKien + @";
                 SELECT " + Cot + tuVaDieuKien + @"
-                ORDER BY Id DESC
+                ORDER BY
+                    CASE WHEN @SapXep = 'ten' THEN Ten END,
+                    CASE WHEN @SapXep = 'ten_giam' THEN Ten END DESC,
+                    CASE WHEN @SapXep = 'bao_quan' THEN SoNgayBaoQuan END,
+                    CASE WHEN @SapXep = 'bao_quan_giam' THEN SoNgayBaoQuan END DESC,
+                Id DESC
                 OFFSET @BoQua ROWS FETCH NEXT @SoDong ROWS ONLY;";
 
             var thamSo = new
             {
                 TuKhoa = string.IsNullOrWhiteSpace(dk.TuKhoa) ? null : $"%{dk.TuKhoa.Trim()}%",
                 Nhom = string.IsNullOrWhiteSpace(dk.Nhom) ? null : dk.Nhom.Trim(),
+                dk.SapXep,
                 BoQua = (long)(dk.Trang - 1) * dk.SoDong,
                 dk.SoDong
             };

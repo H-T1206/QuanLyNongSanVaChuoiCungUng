@@ -24,7 +24,7 @@
     <!-- Menu bên trái, đăng nhập rồi mới hiện -->
     <aside class="thanh-ben border-end bg-light p-2" ng-if="phien">
         <ul class="nav flex-column gap-1">
-            <li class="nav-item" ng-repeat="m in menu" ng-if="!m.vaiTro || m.vaiTro === phien.taiKhoan.vaiTro">
+            <li class="nav-item" ng-repeat="m in menu" ng-if="!m.vaiTro || m.vaiTro.indexOf(phien.taiKhoan.vaiTro) >= 0">
                 <a class="nav-link" ng-class="{ active: m.duongDan === dangMo }" href="#!{{ m.duongDan }}">{{ m.ten }}</a>
             </li>
         </ul>
@@ -46,5 +46,10 @@
     <script src="angularJS/quen-mat-khau.js"></script>
     <script src="angularJS/dat-lai-mat-khau.js"></script>
     <script src="angularJS/index.js"></script>
+    <script src="angularJS/quan-ly-trang-trai.js"></script>
+    <script src="angularJS/quan-ly-san-pham.js"></script>
+    <script src="angularJS/quan-ly-dai-ly-sieu-thi.js"></script>
+    <script src="angularJS/quan-ly-tai-khoan.js"></script>
+    <script src="angularJS/nhat-ky.js"></script>
 </body>
 </html>

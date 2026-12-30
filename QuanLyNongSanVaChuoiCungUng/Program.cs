@@ -91,6 +91,7 @@ builder.Services.AddScoped<IMaDatLaiMatKhauRepository, MaDatLaiMatKhauRepository
 builder.Services.AddScoped<INhatKyRepository, NhatKyRepository>();    
 builder.Services.AddScoped<ISanPhamRepository, SanPhamRepository>();
 builder.Services.AddScoped<ITrangTraiRepository, TrangTraiRepository>();
+builder.Services.AddScoped<IDoiTacRepository, DoiTacRepository>();
 
 builder.Services.AddScoped<IVaiTroBusiness, VaiTroBusiness>();
 builder.Services.AddScoped<IXacThucBusiness, XacThucBusiness>();
@@ -99,6 +100,7 @@ builder.Services.AddScoped<INhatKyBusiness, NhatKyBusiness>();                  
 builder.Services.AddScoped<ITaiKhoanBusiness, TaiKhoanBusiness>();        
 builder.Services.AddScoped<ISanPhamBusiness, SanPhamBusiness>();
 builder.Services.AddScoped<ITrangTraiBusiness, TrangTraiBusiness>();
+builder.Services.AddScoped<IDoiTacBusiness, DoiTacBusiness>();
 
 builder.Services.AddSingleton<ITokenService, TokenService>();
 builder.Services.AddSingleton<IEmailService, SmtpEmailService>();

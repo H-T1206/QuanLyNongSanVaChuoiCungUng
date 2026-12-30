@@ -113,5 +113,18 @@ namespace Tests.Unit
             _taiKhoanRepo.Verify(r => r.CapNhatVaiTroAsync(3, (byte)4, IdAdmin), Times.Once);   // SIEU_THI → Id 4
             _tokenRepo.Verify(r => r.ThuHoiTatCaAsync(3), Times.Once);
         }
+
+        [Fact]
+        public async Task DoiVaiTro_DangQuanLyDaiLy_BaoLoi409VaKhongDoi()
+        {
+            _taiKhoanRepo.Setup(r => r.LayTheoIdAsync(3)).ReturnsAsync(TaoDaiLy());
+            _taiKhoanRepo.Setup(r => r.DangDuocGanAsync(3)).ReturnsAsync(true);
+
+            var loi = await Assert.ThrowsAsync<NghiepVuException>(
+                () => _business.DoiVaiTroAsync(3, new DoiVaiTroRequest { VaiTro = "NONG_DAN" }));
+
+            Assert.Equal(409, loi.MaTrangThai);
+            _taiKhoanRepo.Verify(r => r.CapNhatVaiTroAsync(It.IsAny<int>(), It.IsAny<byte>(), It.IsAny<int>()), Times.Never);
+        }
     }
 }
