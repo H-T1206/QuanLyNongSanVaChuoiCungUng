@@ -1,0 +1,123 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Quản lý lô nông sản</h3>
+    <button class="btn btn-success" ng-click="moFormDangKy()" ng-if="laNongDan && !hienForm">+ Đăng ký lô</button>
+</div>
+
+<div class="alert alert-success py-2" ng-if="thongBao">{{ thongBao }}</div>
+<div class="alert alert-danger py-2" ng-if="loi">{{ loi }}</div>
+
+<!-- Form đăng ký, sửa: có form.id là đang sửa -->
+<form name="f" class="card card-body mb-4" ng-show="hienForm" ng-submit="f.$valid && luu()" novalidate>
+    <h5>{{ form.id ? "Sửa lô " + form.ma : "Đăng ký lô nông sản" }}</h5>
+    <div class="alert alert-warning py-2" ng-if="trangTrais.length === 0">
+        Bạn chưa có trang trại nào. <a href="#!/quan-ly-trang-trai">Thêm trang trại</a> trước rồi đăng ký lô.
+    </div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Trang trại</label>
+            <select name="trangTrai" class="form-select" ng-model="form.trangTraiId" required
+                    ng-options="tt.id as tt.ten for tt in trangTrais">
+                <option value="">-- Chọn trang trại --</option>
+            </select>
+            <small class="text-danger" ng-if="f.$submitted && f.trangTrai.$invalid">Vui lòng chọn trang trại</small>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Sản phẩm</label>
+            <select name="sanPham" class="form-select" ng-model="form.sanPhamId" required
+                    ng-options="sp.id as sp.ten + ' (' + sp.donViTinh + ')' for sp in sanPhams">
+                <option value="">-- Chọn sản phẩm --</option>
+            </select>
+            <small class="text-danger" ng-if="f.$submitted && f.sanPham.$invalid">Vui lòng chọn sản phẩm</small>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Ngày thu hoạch</label>
+            <input type="date" name="ngay" class="form-control" ng-model="form.ngayThuHoach" required max="{{ homNay }}" />
+            <small class="text-danger" ng-if="f.$submitted && f.ngay.$invalid">Chọn ngày thu hoạch, không được ở tương lai</small>
+            <small class="text-muted" ng-if="hanDuKien()">Hạn sử dụng dự kiến: {{ hanDuKien() }}</small>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Số lượng</label>
+            <input type="number" name="soLuong" class="form-control" ng-model="form.soLuong" required min="0.01" max="1000000" step="any" />
+            <small class="text-danger" ng-if="f.$submitted && f.soLuong.$invalid">Số lượng phải lớn hơn 0</small>
+        </div>
+        <div class="col-12">
+            <label class="form-label">Ghi chú</label>
+            <input type="text" class="form-control" ng-model="form.ghiChu" maxlength="500" />
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-success">Lưu</button>
+        <button type="button" class="btn btn-outline-secondary" ng-click="dongForm()">Huỷ</button>
+    </div>
+</form>
+
+<!-- Tìm kiếm, sắp xếp -->
+<form class="row g-2 mb-3" ng-submit="taiTrang(1)">
+    <div class="col-md-3">
+        <input type="text" class="form-control" ng-model="timKiem.tuKhoa" placeholder="Mã lô, sản phẩm, trang trại" />
+    </div>
+    <div class="col-md-2">
+        <select class="form-select" ng-model="timKiem.trangThai" ng-options="ma as tt.ten for (ma, tt) in trangThaiLo">
+            <option value="">-- Trạng thái --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" ng-model="timKiem.sanPhamId" ng-options="sp.id as sp.ten for sp in sanPhams">
+            <option value="">-- Tất cả sản phẩm --</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select class="form-select" ng-model="timKiem.sapXep" ng-change="taiTrang(1)">
+            <option value="">Mới đăng ký</option>
+            <option value="han_su_dung">Sắp hết hạn trước</option>
+            <option value="thu_hoach">Mới thu hoạch</option>
+            <option value="so_luong_giam">Số lượng nhiều</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-success">Tìm</button>
+    </div>
+</form>
+
+<!-- Bảng danh sách -->
+<p class="text-muted small mb-2">Tìm thấy {{ kq.tongSoBanGhi }} lô</p>
+<table class="table table-hover align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Mã lô</th>
+            <th>Sản phẩm</th>
+            <th>Trang trại</th>
+            <th>Thu hoạch</th>
+            <th>Hạn sử dụng</th>
+            <th>Số lượng</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr ng-repeat="lo in kq.duLieu">
+            <td class="text-nowrap"><a href="#!/quan-ly-lo-nong-san/{{ lo.id }}">{{ lo.ma }}</a></td>
+            <td>{{ lo.tenSanPham }}</td>
+            <td>{{ lo.tenTrangTrai }}<br /><small class="text-muted" ng-if="!laNongDan">{{ lo.tenChuTrangTrai }}</small></td>
+            <td>{{ lo.ngayThuHoach | date: "dd/MM/yyyy" }}</td>
+            <td>{{ lo.hanSuDung | date: "dd/MM/yyyy" }}</td>
+            <td>{{ lo.soLuong | number }} {{ lo.donViTinh }}</td>
+            <td><span class="badge {{ trangThaiLo[lo.trangThai].mau }}">{{ trangThaiLo[lo.trangThai].ten }}</span></td>
+            <td class="text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" href="#!/quan-ly-lo-nong-san/{{ lo.id }}">Chi tiết</a>
+                <button class="btn btn-sm btn-outline-primary" ng-if="laNongDan && lo.trangThai === 'DA_DANG_KY'" ng-click="moFormSua(lo)">Sửa</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- Phân trang -->
+<ul class="pagination justify-content-center" ng-if="kq.tongSoTrang > 1">
+    <li class="page-item" ng-class="{ disabled: kq.trang === 1 }">
+        <button class="page-link" ng-click="taiTrang(kq.trang - 1)">Trước</button>
+    </li>
+    <li class="page-item disabled"><span class="page-link">Trang {{ kq.trang }} / {{ kq.tongSoTrang }}</span></li>
+    <li class="page-item" ng-class="{ disabled: kq.trang === kq.tongSoTrang }">
+        <button class="page-link" ng-click="taiTrang(kq.trang + 1)">Sau</button>
+    </li>
+</ul>

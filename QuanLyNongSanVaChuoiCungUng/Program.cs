@@ -92,6 +92,8 @@ builder.Services.AddScoped<INhatKyRepository, NhatKyRepository>();
 builder.Services.AddScoped<ISanPhamRepository, SanPhamRepository>();
 builder.Services.AddScoped<ITrangTraiRepository, TrangTraiRepository>();
 builder.Services.AddScoped<IDoiTacRepository, DoiTacRepository>();
+builder.Services.AddScoped<ILoNongSanRepository, LoNongSanRepository>();
+builder.Services.AddScoped<IGiayChungNhanRepository, GiayChungNhanRepository>();
 
 builder.Services.AddScoped<IVaiTroBusiness, VaiTroBusiness>();
 builder.Services.AddScoped<IXacThucBusiness, XacThucBusiness>();
@@ -101,6 +103,10 @@ builder.Services.AddScoped<ITaiKhoanBusiness, TaiKhoanBusiness>();
 builder.Services.AddScoped<ISanPhamBusiness, SanPhamBusiness>();
 builder.Services.AddScoped<ITrangTraiBusiness, TrangTraiBusiness>();
 builder.Services.AddScoped<IDoiTacBusiness, DoiTacBusiness>();
+builder.Services.AddScoped<ILoNongSanBusiness, LoNongSanBusiness>();
+builder.Services.AddScoped<IGiayChungNhanBusiness, GiayChungNhanBusiness>();
+builder.Services.AddSingleton<ILuuTruTep>(
+    new LuuTruTep(Path.Combine(builder.Environment.ContentRootPath, "TepTaiLen")));
 
 builder.Services.AddSingleton<ITokenService, TokenService>();
 builder.Services.AddSingleton<IEmailService, SmtpEmailService>();

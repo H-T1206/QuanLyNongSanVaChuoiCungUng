@@ -5,7 +5,9 @@ var TEN_BANG = {
     SanPham: "Sản phẩm",
     TrangTrai: "Trang trại",
     DaiLy: "Đại lý",
-    SieuThi: "Siêu thị"
+    SieuThi: "Siêu thị",
+    LoNongSan: "Lô nông sản",
+    GiayChungNhan: "Giấy chứng nhận"
 };
 
 var HANH_DONG = {
@@ -26,14 +28,20 @@ var HANH_DONG = {
     XOA_DAI_LY: { ten: "Xoá đại lý", mau: "bg-danger" },
     THEM_SIEU_THI: { ten: "Thêm siêu thị", mau: "bg-success" },
     SUA_SIEU_THI: { ten: "Sửa siêu thị", mau: "bg-warning text-dark" },
-    XOA_SIEU_THI: { ten: "Xoá siêu thị", mau: "bg-danger" }
+    XOA_SIEU_THI: { ten: "Xoá siêu thị", mau: "bg-danger" },
+    DANG_KY_LO: { ten: "Đăng ký lô", mau: "bg-success" },
+    SUA_LO: { ten: "Sửa lô", mau: "bg-warning text-dark" },
+    THEM_CHUNG_NHAN: { ten: "Thêm chứng nhận", mau: "bg-success" },
+    XOA_CHUNG_NHAN: { ten: "Xoá chứng nhận", mau: "bg-danger" }
 };
 
 var TEN_TRUONG = {
     BiKhoa: "Bị khoá", VaiTro: "Vai trò", HoTen: "Họ tên",
     Ma: "Mã", Ten: "Tên", NhomSanPham: "Nhóm", DonViTinh: "Đơn vị tính", SoNgayBaoQuan: "Số ngày bảo quản",
     ChuTrangTraiId: "Mã chủ trang trại", DiaChi: "Địa chỉ", Tinh: "Tỉnh/thành", DienTichHa: "Diện tích (ha)",
-    TaiKhoanQuanLyId: "Mã tài khoản quản lý", SoDienThoai: "Số điện thoại", NguoiLienHe: "Người liên hệ"
+    TaiKhoanQuanLyId: "Mã tài khoản quản lý", SoDienThoai: "Số điện thoại", NguoiLienHe: "Người liên hệ",
+    TrangTraiId: "Mã trang trại", SanPhamId: "Mã sản phẩm", NgayThuHoach: "Ngày thu hoạch", HanSuDung: "Hạn sử dụng",
+    SoLuong: "Số lượng", GhiChu: "Ghi chú", LoNongSanId: "Mã lô", Loai: "Loại", SoHieu: "Số hiệu", NoiCap: "Nơi cấp", NgayCap: "Ngày cấp"
 };
 
 app.controller("NhatKyCtrl", function ($scope, $http, $location) {

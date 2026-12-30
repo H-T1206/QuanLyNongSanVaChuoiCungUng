@@ -19,6 +19,8 @@ app.config(function ($routeProvider) {
         .when("/dat-lai-mat-khau", { templateUrl: "views/xac-thuc/dat-lai-mat-khau.html", controller: "DatLaiMatKhauCtrl", congKhai: true })
         .when("/khong-co-quyen", { templateUrl: "views/xac-thuc/khong-co-quyen.html", congKhai: true })
         .when("/trang-chu", { templateUrl: "views/trang-chu/trang-chu.html", controller: "TrangChuCtrl" })
+        .when("/quan-ly-lo-nong-san", { templateUrl: "views/quan-ly-lo-nong-san/danh-sach.html", controller: "LoNongSanCtrl" })
+        .when("/quan-ly-lo-nong-san/:id", { templateUrl: "views/quan-ly-lo-nong-san/chi-tiet.html", controller: "ChiTietLoCtrl" })
         .when("/quan-ly-trang-trai", { templateUrl: "views/quan-ly-trang-trai/danh-sach.html", controller: "TrangTraiCtrl", vaiTro: ["ADMIN", "NONG_DAN"] })
         .when("/quan-ly-san-pham", { templateUrl: "views/quan-ly-san-pham/danh-sach.html", controller: "SanPhamCtrl", vaiTro: "ADMIN" })
         .when("/quan-ly-dai-ly-sieu-thi", { templateUrl: "views/quan-ly-dai-ly-sieu-thi/danh-sach.html", controller: "DaiLySieuThiCtrl", vaiTro: "ADMIN" })

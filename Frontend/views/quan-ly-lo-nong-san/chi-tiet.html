@@ -1,0 +1,106 @@
+<p><a href="#!/quan-ly-lo-nong-san">← Danh sách lô</a></p>
+
+<div class="alert alert-success py-2" ng-if="thongBao">{{ thongBao }}</div>
+<div class="alert alert-danger py-2" ng-if="loi">{{ loi }}</div>
+
+<div ng-if="lo">
+    <h3 class="mb-3">
+        Lô {{ lo.ma }}
+        <span class="badge fs-6 {{ trangThaiLo[lo.trangThai].mau }}">{{ trangThaiLo[lo.trangThai].ten }}</span>
+    </h3>
+
+    <div class="row g-4">
+        <!-- Thông tin lô -->
+        <div class="col-lg-6">
+            <div class="card card-body h-100">
+                <h5>Thông tin lô</h5>
+                <table class="table table-sm mb-0">
+                    <tr><th>Sản phẩm</th><td>{{ lo.tenSanPham }}</td></tr>
+                    <tr><th>Trang trại</th><td>{{ lo.tenTrangTrai }}</td></tr>
+                    <tr><th>Chủ trang trại</th><td>{{ lo.tenChuTrangTrai }}</td></tr>
+                    <tr><th>Ngày thu hoạch</th><td>{{ lo.ngayThuHoach | date: "dd/MM/yyyy" }}</td></tr>
+                    <tr><th>Hạn sử dụng</th><td>{{ lo.hanSuDung | date: "dd/MM/yyyy" }}</td></tr>
+                    <tr><th>Số lượng</th><td>{{ lo.soLuong | number }} {{ lo.donViTinh }}</td></tr>
+                    <tr><th>Ghi chú</th><td>{{ lo.ghiChu }}</td></tr>
+                </table>
+                <p class="mt-3 mb-0" ng-if="laAdmin"><a href="#!/nhat-ky?bang=LoNongSan&id={{ lo.id }}">Xem nhật ký của lô</a></p>
+            </div>
+        </div>
+
+        <!-- Hành trình -->
+        <div class="col-lg-6">
+            <div class="card card-body h-100">
+                <h5>Hành trình</h5>
+                <ul class="hanh-trinh">
+                    <li ng-repeat="sk in hanhTrinh">
+                        <strong>{{ suKien[sk.loaiSuKien] || sk.loaiSuKien }}</strong>
+                        <div class="small text-muted">{{ sk.thoiGian | ngayGio }} · {{ sk.nguoiThucHien || "Hệ thống" }}</div>
+                        <div>{{ sk.diaDiem }}</div>
+                        <div>{{ sk.moTa }}</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Giấy chứng nhận -->
+    <h5 class="mt-4">Giấy chứng nhận</h5>
+    <p class="text-muted" ng-if="giays.length === 0">Lô này chưa có giấy chứng nhận</p>
+    <table class="table align-middle" ng-if="giays.length > 0">
+        <thead class="table-light">
+            <tr><th>Loại</th><th>Số hiệu</th><th>Nơi cấp</th><th>Ngày cấp</th><th>Thao tác</th></tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="g in giays">
+                <td>{{ g.loai }}</td>
+                <td>{{ g.soHieu }}</td>
+                <td>{{ g.noiCap }}</td>
+                <td>{{ g.ngayCap | date: "dd/MM/yyyy" }}</td>
+                <td class="text-nowrap">
+                    <button class="btn btn-sm btn-outline-primary" ng-click="xemTep(g)">Xem tệp</button>
+                    <span ng-if="suaDuoc && g.id !== dangXoa">
+                        <button class="btn btn-sm btn-outline-danger" ng-click="hoiXoa(g)">Xoá</button>
+                    </span>
+                    <span ng-if="suaDuoc && g.id === dangXoa">
+                        <button class="btn btn-sm btn-danger" ng-click="xoa(g)">Xác nhận xoá</button>
+                        <button class="btn btn-sm btn-outline-secondary" ng-click="huyXoa()">Huỷ</button>
+                    </span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Tải lên: chỉ nông dân chủ lô, khi lô chưa kiểm định -->
+    <form name="fg" class="card card-body" ng-if="suaDuoc" ng-submit="fg.$valid && taiLen(fg)" novalidate>
+        <h6>Tải lên giấy chứng nhận</h6>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Loại</label>
+                <select name="loai" class="form-select" ng-model="giay.loai" ng-options="l for l in loaiGiays" required>
+                    <option value="">-- Chọn loại --</option>
+                </select>
+                <small class="text-danger" ng-if="fg.$submitted && fg.loai.$invalid">Vui lòng chọn loại</small>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Số hiệu</label>
+                <input type="text" class="form-control" ng-model="giay.soHieu" maxlength="50" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Nơi cấp</label>
+                <input type="text" class="form-control" ng-model="giay.noiCap" maxlength="200" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Ngày cấp</label>
+                <input type="date" name="ngayCap" class="form-control" ng-model="giay.ngayCap" max="{{ homNay }}" />
+                <small class="text-danger" ng-if="fg.$submitted && fg.ngayCap.$invalid">Ngày cấp không được ở tương lai</small>
+            </div>
+            <div class="col-md-9">
+                <label class="form-label">Tệp (PDF, JPG, PNG, tối đa 5 MB)</label>
+                <input type="file" id="tep" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+            <div class="col-md-3 d-grid align-items-end">
+                <button type="submit" class="btn btn-success">Tải lên</button>
+            </div>
+        </div>
+    </form>
+</div>
